@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhow — Todos os links</title>
+<meta name="description" content="Jonathan Santana · 3D & Motion. Portfólio, tutoriais, Instagram, YouTube, Behance, LinkedIn, e-mail e WhatsApp.">
+<meta name="theme-color" content="#090a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 68'%3E%3Crect width='60' height='68' fill='%23090a12'/%3E%3Cpath d='M30 3 57 18v32L30 65 3 50V18ZM30 3v31m27-16L30 34 3 18m27 16v31' fill='none' stroke='%239183e1' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#090a12; --ink:#f3f2fa; --muted:#a9a8bd;
+  --violet:#6c54db; --violet-l:#9183e1; --violet-xl:#c4bcff; --lime:#a8e63c;
+  --glass:rgba(255,255,255,.055); --glass-hi:rgba(255,255,255,.10); --edge:rgba(255,255,255,.14);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  font-family:Inter,"Segoe UI",Arial,sans-serif; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{min-height:100vh;color:var(--ink);display:flex;flex-direction:column;align-items:center;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ---------- gradiente animado (mesma paleta do vídeo) ---------- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;will-change:transform}
+.o1{width:110vmax;height:110vmax;left:-45vmax;top:-50vmax;background:radial-gradient(circle,rgba(122,98,240,1) 0,rgba(108,84,219,.75) 28%,rgba(108,84,219,.25) 52%,transparent 72%);animation:m1 26s ease-in-out infinite alternate}
+.o2{width:100vmax;height:100vmax;right:-48vmax;bottom:-45vmax;background:radial-gradient(circle,rgba(176,240,60,.95) 0,rgba(140,195,48,.6) 28%,rgba(110,150,40,.2) 52%,transparent 72%);animation:m2 32s ease-in-out infinite alternate}
+.o3{width:46vmax;height:46vmax;left:30%;top:42%;background:radial-gradient(circle,rgba(160,146,240,.6) 0,rgba(145,131,225,.2) 40%,transparent 70%);animation:m3 38s ease-in-out infinite alternate}
+@keyframes m1{to{transform:translate(38vmax,48vmax) scale(1.08)}}
+@keyframes m2{to{transform:translate(-44vmax,-52vmax) scale(.94)}}
+@keyframes m3{50%{transform:translate(-28vmax,18vmax)}to{transform:translate(22vmax,-26vmax) scale(1.1)}}
+.bg::after{ /* escurece as bordas para dar profundidade */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(9,10,18,.35) 100%);
+}
+.glow{position:absolute;width:480px;height:480px;border-radius:50%;left:var(--mx,50%);top:var(--my,20%);translate:-50% -50%;z-index:1;
+  background:radial-gradient(circle,rgba(196,188,255,.14),transparent 65%);transition:left .7s var(--ease-out),top .7s var(--ease-out)}
+
+.wrap{width:100%;max-width:520px;padding:28px 20px 40px;display:flex;flex-direction:column;gap:14px}
+
+/* ---------- identidade ---------- */
+.id{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:18px 0 10px}
+.logo{position:relative;width:96px;height:96px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+.logo::before{content:"";position:absolute;inset:-9px;border:1px dashed rgba(196,188,255,.4);border-radius:50%;animation:spin 24s linear infinite}
+.logo svg{width:44px;height:50px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+@keyframes spin{to{rotate:360deg}}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(40px,12vw,58px);font-weight:550;letter-spacing:-.065em;line-height:.95;text-shadow:0 2px 30px rgba(9,10,18,.5)}
+h1 em{font-style:normal;position:relative;display:inline-block;
+  background:linear-gradient(100deg,var(--violet-xl),var(--lime) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:9px;
+  background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C40 2 120 1 198 6' fill='none' stroke='%23c4bcff' stroke-opacity='.85' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.bio{color:#c9c8da;font-size:15px;line-height:1.55;max-width:34ch}
+
+/* ---------- categorias: faixa lenta de pílulas glass ---------- */
+.cats{margin:6px -20px;overflow:hidden;padding:4px 0;
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.track{display:flex;width:max-content;animation:slide 60s linear infinite;will-change:transform}
+.cats:hover .track{animation-play-state:paused}
+.group{display:flex;gap:22px;padding-right:22px}
+.chip{white-space:nowrap;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#d6d4ea;padding:8px 0;display:flex;align-items:center;gap:22px}
+.chip::after{content:"✳";color:var(--lime);font-size:12px}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:10px 2px 0}
+.label b{color:var(--violet-xl);font-weight:500}
+
+/* ---------- cards de vidro ---------- */
+.links,.grid{list-style:none}
+.links{display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+  position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;color:var(--ink);
+  border-radius:18px;isolation:isolate;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:transform .4s var(--ease-out),border-color .3s,background .3s;
+  opacity:0;translate:0 14px;animation:in .8s var(--ease-out) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes in{to{opacity:1;translate:0 0}}
+.ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--violet-xl);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);transition:all .35s var(--ease-out)}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1;min-width:0}
+.txt strong{display:block;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.txt small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.go{font-size:20px;color:var(--muted);transition:transform .4s var(--ease-out),color .25s}
+.tag{position:absolute;top:0;right:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  background:var(--lime);color:#10150a;padding:4px 12px;border-radius:0 17px 0 12px}
+@media (hover:hover){
+  .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+  .card:hover .ico{background:var(--violet);color:#fff;border-color:transparent}
+  .card:hover .go{color:var(--ink);transform:translate(3px,-3px)}
+}
+.card:active{transform:scale(.985)}
+.card:focus-visible{outline:2px solid var(--violet-xl);outline-offset:3px}
+
+/* destaque */
+.card.feat{padding:20px;background:rgba(145,131,225,.16);border-color:rgba(196,188,255,.30)}
+@media (hover:hover){.card.feat:hover{background:rgba(145,131,225,.24);border-color:rgba(196,188,255,.5)}}
+.card.feat .txt strong{font-size:21px;font-weight:750;letter-spacing:-.035em}
+.card.feat .txt small{color:#d9d6f2}
+.card.feat .ico{background:rgba(255,255,255,.16);color:#fff}
+.card.tut .txt small b{color:var(--lime);font-weight:500}
+
+.grid .card{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+.grid .go{position:absolute;top:14px;right:16px}
+.grid .txt strong{font-size:16px}
+.grid .txt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.foot{margin-top:18px;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.foot a{color:var(--violet-xl);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.cursor{display:inline-block;width:7px;height:12px;background:var(--lime);margin-left:6px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+[hidden]{display:none!important}
+
+/* sem blur? vidro um pouco mais opaco */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.logo{background:rgba(30,26,60,.75)}
+}
+@media (prefers-reduced-motion:reduce){
+  .card{animation:none;opacity:1;translate:0 0}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="glow" id="glow"></div>
+</div>
+
+<main class="wrap">
+  <header class="id">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 60 68"><path d="M30 3 57 18v32L30 65 3 50V18ZM30 3v31m27-16L30 34 3 18m27 16v31M17 26l13-8 13 8v16l-13 8-13-8ZM17 42l13-8 13 8M30 18v16"/></svg>
+    </div>
+    <p class="eyebrow"><i></i>Jonathan Santana · 3D &amp; Motion</p>
+    <h1>Ideias fora<br>da <em>dimensão.</em></h1>
+    <p class="bio">Personagens com atitude. Universos com personalidade. Todos os meus caminhos num só lugar.</p>
+  </header>
+
+  <!-- categorias (rolam devagar para o lado) -->
+  <div class="cats" aria-label="Character design, Motion, Animation, AI director, 3D art, Jhowverse">
+    <div class="track" aria-hidden="true">
+      <div class="group"><span class="chip">Character design</span><span class="chip">Motion</span><span class="chip">Animation</span><span class="chip">AI director</span><span class="chip">3D art</span><span class="chip">Jhowverse</span></div>
+      <div class="group"><span class="chip">Character design</span><span class="chip">Motion</span><span class="chip">Animation</span><span class="chip">AI director</span><span class="chip">3D art</span><span class="chip">Jhowverse</span></div>
+      <div class="group"><span class="chip">Character design</span><span class="chip">Motion</span><span class="chip">Animation</span><span class="chip">AI director</span><span class="chip">3D art</span><span class="chip">Jhowverse</span></div>
+      <div class="group"><span class="chip">Character design</span><span class="chip">Motion</span><span class="chip">Animation</span><span class="chip">AI director</span><span class="chip">3D art</span><span class="chip">Jhowverse</span></div>
+    </div>
+  </div>
+
+  <p class="label"><b>01 /</b> Comece por aqui</p>
+  <ul class="links">
+    <li><a class="card feat" style="--i:0" href="https://jhowwsayss-bot.github.io/jhow3d/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7ZM12 2v10m9-5-9 5-9-5m9 5v10"/></svg></span>
+      <span class="txt"><strong>Portfólio — Jhow 3D</strong><small>Projetos, personagens e o Jhowverse</small></span>
+      <span class="go">↗</span>
+    </a></li>
+    <li><a class="card tut" style="--i:1" href="https://jhowwsayss-bot.github.io/jhow3d/tutoriais/blender-head/index.html" target="_blank" rel="noopener">
+      <span class="tag">Novo</span>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9l5 3-5 3z"/></svg></span>
+      <span class="txt"><strong>Blender + Happywan</strong><small><b>9 passos</b> · vídeo, prompts e arquivos</small></span>
+      <span class="go">↗</span>
+    </a></li>
+  </ul>
+
+  <p class="label"><b>02 /</b> Redes</p>
+  <ul class="grid">
+    <li><a class="card" style="--i:2" href="https://www.instagram.com/jhow.dsgn/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span>
+      <span class="txt"><strong>Instagram</strong><small>@jhow.dsgn</small></span>
+      <span class="go">↗</span>
+    </a></li>
+    <li><a class="card" style="--i:3" href="https://www.youtube.com/@Jhow.3D" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></span>
+      <span class="txt"><strong>YouTube</strong><small>@Jhow.3D</small></span>
+      <span class="go">↗</span>
+    </a></li>
+    <li><a class="card" style="--i:4" href="https://www.behance.net/jhow3d" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h6a3 3 0 0 1 0 6H3zM3 12h7a3 3 0 0 1 0 6H3zM14 8h6M14.5 15a3 3 0 0 0 5.8 1M14.5 15a3 3 0 0 1 5.8-1H14.5"/></svg></span>
+      <span class="txt"><strong>Behance</strong><small>behance.net/jhow3d</small></span>
+      <span class="go">↗</span>
+    </a></li>
+    <li><a class="card" style="--i:5" href="https://www.linkedin.com/in/jonathan-santana-b36b80286/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg></span>
+      <span class="txt"><strong>LinkedIn</strong><small>Jonathan Santana</small></span>
+      <span class="go">↗</span>
+    </a></li>
+  </ul>
+
+  <p class="label"><b>03 /</b> Vamos criar</p>
+  <ul class="links">
+    <li><a class="card feat" id="wa" style="--i:6" href="#" target="_blank" rel="noopener" hidden>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6zM9 8.5c0 3.5 3 6.5 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg></span>
+      <span class="txt"><strong>Chamar no WhatsApp</strong><small>Uma ideia, um personagem, uma história</small></span>
+      <span class="go">↗</span>
+    </a></li>
+    <li><a class="card" style="--i:7" href="mailto:jhow3dart@gmail.com?subject=Vim%20pelo%20seu%20link">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <span class="txt"><strong>E-mail</strong><small>jhow3dart@gmail.com</small></span>
+      <span class="go">↗</span>
+    </a></li>
+    <li><a class="card" style="--i:8" href="https://www.instagram.com/jhow.dsgn/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+      <span class="txt"><strong>Vamos trocar uma ideia</strong><small>Me chama no direct</small></span>
+      <span class="go">↗</span>
+    </a></li>
+  </ul>
+
+  <p class="foot">© 2026 <a href="https://jhowwsayss-bot.github.io/jhow3d/">jhow.</a> · um universo em movimento<span class="cursor"></span></p>
+</main>
+
+<script>
+  // WhatsApp: coloque seu número com DDI+DDD, só dígitos. Ex.: "5511999999999". Vazio = botão fica escondido.
+  const WHATSAPP = "";
+  const WA_MSG = "Oi Jhow! Vim pelo seu link e queria trocar uma ideia 🚀";
+  if (WHATSAPP) {
+    const wa = document.getElementById("wa");
+    wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_MSG)}`;
+    wa.hidden = false;
+  }
+  const glow = document.getElementById("glow");
+  if (matchMedia("(hover:hover)").matches) {
+    addEventListener("pointermove", e => {
+      glow.style.setProperty("--mx", e.clientX + "px");
+      glow.style.setProperty("--my", e.clientY + "px");
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
