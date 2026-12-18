@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 68'%3E%3Crect width='60' height='68' fill='%23090a12'/%3E%3Cpath d='M30 3 57 18v32L30 65 3 50V18ZM30 3v31m27-16L30 34 3 18m27 16v31' fill='none' stroke='%239183e1' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#090a12; --ink:#f3f2fa; --muted:#a9a8bd;
+  --bg:#090a12; --ink:#f3f2fa; --muted:#b9b8cc;
   --violet:#6c54db; --violet-l:#9183e1; --violet-xl:#c4bcff; --lime:#a8e63c;
   --glass:rgba(255,255,255,.055); --glass-hi:rgba(255,255,255,.10); --edge:rgba(255,255,255,.14);
   --ease-out:cubic-bezier(.23,1,.32,1);
@@ -30,7 +30,7 @@ body{min-height:100vh;color:var(--ink);display:flex;flex-direction:column;align-
 @keyframes m3{50%{transform:translate(-28vmax,18vmax)}to{transform:translate(22vmax,-26vmax) scale(1.1)}}
 .bg::after{ /* escurece as bordas para dar profundidade */
   content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(9,10,18,.35) 100%);
+  background:radial-gradient(ellipse at 50% 40%,rgba(9,10,18,.45) 0%,rgba(9,10,18,.62) 100%);
 }
 .glow{position:absolute;width:480px;height:480px;border-radius:50%;left:var(--mx,50%);top:var(--my,20%);translate:-50% -50%;z-index:1;
   background:radial-gradient(circle,rgba(196,188,255,.14),transparent 65%);transition:left .7s var(--ease-out),top .7s var(--ease-out)}
@@ -54,7 +54,7 @@ h1 em{font-style:normal;position:relative;display:inline-block;
   background:linear-gradient(100deg,var(--violet-xl),var(--lime) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:9px;
   background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C40 2 120 1 198 6' fill='none' stroke='%23c4bcff' stroke-opacity='.85' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")}
-.bio{color:#c9c8da;font-size:15px;line-height:1.55;max-width:34ch}
+.bio{color:#d9d8e8;font-size:15px;line-height:1.55;max-width:34ch}
 
 /* ---------- categorias: faixa lenta de pílulas glass ---------- */
 .cats{margin:6px -20px;overflow:hidden;padding:4px 0;
@@ -77,7 +77,7 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:9px;
 .card{
   position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;color:var(--ink);
   border-radius:18px;isolation:isolate;
-  background:rgba(255,255,255,.04);
+  background:rgba(10,10,22,.52);
   border:1px solid rgba(255,255,255,.10);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   transition:transform .4s var(--ease-out),border-color .3s,background .3s;
@@ -93,7 +93,7 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:9px;
 .tag{position:absolute;top:0;right:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
   background:var(--lime);color:#10150a;padding:4px 12px;border-radius:0 17px 0 12px}
 @media (hover:hover){
-  .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+  .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);background:rgba(18,16,36,.62)}
   .card:hover .ico{background:var(--violet);color:#fff;border-color:transparent}
   .card:hover .go{color:var(--ink);transform:translate(3px,-3px)}
 }
@@ -101,8 +101,8 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:9px;
 .card:focus-visible{outline:2px solid var(--violet-xl);outline-offset:3px}
 
 /* destaque */
-.card.feat{padding:20px;background:rgba(145,131,225,.16);border-color:rgba(196,188,255,.30)}
-@media (hover:hover){.card.feat:hover{background:rgba(145,131,225,.24);border-color:rgba(196,188,255,.5)}}
+.card.feat{padding:20px;background:rgba(40,32,90,.55);border-color:rgba(196,188,255,.30)}
+@media (hover:hover){.card.feat:hover{background:rgba(50,40,110,.62);border-color:rgba(196,188,255,.5)}}
 .card.feat .txt strong{font-size:21px;font-weight:750;letter-spacing:-.035em}
 .card.feat .txt small{color:#d9d6f2}
 .card.feat .ico{background:rgba(255,255,255,.16);color:#fff}
