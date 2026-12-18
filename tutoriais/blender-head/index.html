@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0f0b">
+<title>Cabeça 3D no Blender + IA: passo a passo</title>
+<meta name="claude:search" content="Tutorial interativo em português, em tema escuro com verde-ácido. Ensina a animar um rosto no Blender 5.3 com o addon DA Rig, gravar a viewport em 1080x1080 e transformar o vídeo em uma cabeça realista com o modelo HappyWan no Higgsfield. Tem vídeos do resultado, linha do tempo clicável, demonstração de arrastar o addon para o Blender, checklist de progresso e todos os prompts com botão de copiar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230c0f0b'/%3E%3Cpath d='M24 20h30v30c0 20-35 20-35 0' fill='none' stroke='%23c1f76a' stroke-width='9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="#inicio" aria-label="Início"><svg viewBox="0 0 60 68" aria-hidden="true"><path d="M30 3 57 18v32L30 65 3 50V18ZM30 3v31m27-16L30 34 3 18m27 16v31M17 26l13-8 13 8v16l-13 8-13-8ZM17 42l13-8 13 8M30 18v16"/></svg><span>passo a passo<b>.</b></span></a>
+  <nav aria-label="Principal"><a href="#resultado">Resultado</a><a href="#s1">Passos</a><a href="#prompts">Prompts</a><a href="#baixar">Baixar</a><a href="../../#tutoriais">← Portfólio</a></nav>
+  <a class="nav-cta" href="#s1">Começar ↗</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <p class="eyebrow"><span class="status-dot"></span> BLENDER 5.3 · DA RIG · HAPPYWAN</p>
+    <h1>Do rig ao rosto real.<br><em>Sem renderizar.</em></h1>
+    <p class="lead">Animei um rig no Blender com a ajuda do Claude, gravei só a viewport e a IA transformou em um rosto realista. Aqui está o passo a passo completo, com os prompts prontos para copiar.</p>
+    <a class="btn" href="#s1">Ver o passo a passo <span>↓</span></a><a class="btn ghost" href="#baixar">Baixar addon e vídeos</a>
+    <div class="hero-stats">
+      <div><strong>9</strong><span>passos</span></div>
+      <div><strong>33 s</strong><span>de animação</span></div>
+      <div><strong>1080²</strong><span>no Blender</span></div>
+    </div>
+  </div>
+
+  <div class="stage reveal" id="resultado">
+    <span class="stage-label">O RESULTADO · LADO A LADO</span>
+    <div class="duo">
+      <figure class="duo-item">
+        <div class="video-frame"><video id="v-bl" muted loop autoplay playsinline preload="auto" poster="media/poster_blender.jpg" src="media/blender_viewport_1080.mp4"></video></div>
+        <figcaption><b>1</b> Viewport do Blender</figcaption>
+      </figure>
+      <figure class="duo-item">
+        <div class="video-frame"><video id="v-ia" muted loop autoplay playsinline preload="auto" poster="media/poster_resultado.jpg" src="media/resultado_higgsfield_720.mp4"></video></div>
+        <figcaption><b>2</b> Resultado com IA</figcaption>
+      </figure>
+    </div>
+    <div class="duo-controls">
+      <button class="tab" id="sync-toggle" type="button" aria-pressed="true">Pausar ⏸</button>
+      <span>Os dois vídeos rodam juntos, em loop. Toque numa expressão para pular.</span>
+    </div>
+    <div class="timeline" id="timeline" aria-label="Pular para uma expressão"></div>
+  </div>
+</section>
+
+<section class="pipeline reveal" aria-label="Visão geral do processo">
+  <div class="pipe"><span class="n mono">01</span><h3>Blender</h3><p>Instale o Blender 5.3 e o addon DA Rig.</p></div>
+  <div class="pipe"><span class="n mono">02</span><h3>Animação com o Claude</h3><p>Você pede em português e o Claude anima rosto, língua e cabeça no Blender.</p></div>
+  <div class="pipe"><span class="n mono">03</span><h3>Viewport</h3><p>Grave a viewport (sem renderizar) em 1080×1080.</p></div>
+  <div class="pipe"><span class="n mono">04</span><h3>IA</h3><p>HappyWan no Higgsfield transforma em rosto realista.</p></div>
+</section>
+
+<section class="why" id="porque">
+  <div class="why-head reveal">
+    <p class="eyebrow">POR QUE FAZER ASSIM</p>
+    <h2>Mais controle.<br><em>Menos roleta.</em></h2>
+    <p>Gerar vídeo só com texto é uma aposta: você descreve e torce. Aqui o 3D dá a direção e a IA entrega o acabamento. E quem anima no Blender é o Claude, a partir do que você pede.</p>
+  </div>
+  <div class="why-grid">
+    <div class="pipe reveal"><span class="n mono">01</span><h3>Você dirige cada quadro</h3><p>Expressão, giro da cabeça e o tempo de cada movimento saem do Blender. A IA copia o movimento em vez de inventar um.</p></div>
+    <div class="pipe reveal"><span class="n mono">02</span><h3>Ajuste sem gastar geração</h3><p>Mudou de ideia? Corrija a animação no Blender, que é rápido, e só gere com IA quando estiver certo. Gerar vídeo com IA costuma gastar créditos.</p></div>
+    <div class="pipe reveal"><span class="n mono">03</span><h3>O jeito fácil de animar em 3D com IA</h3><p>Você não precisa aprender cada controle do rig nem programar. Descreva em português, veja o resultado na viewport e peça o ajuste.</p></div>
+    <div class="pipe reveal"><span class="n mono">04</span><h3>Um movimento, vários testes</h3><p>Troque as imagens de referência e teste: o mesmo vídeo do Blender pode servir de guia para outro rosto.</p></div>
+  </div>
+</section>
+
+<div class="guide">
+  <aside class="rail" aria-label="Seu progresso">
+    <h2>Seu progresso</h2>
+    <div class="ring">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" id="ring-fg" cx="30" cy="30" r="25"/></svg>
+      <div><b id="ring-n">0/9</b><span>passos concluídos</span></div>
+    </div>
+    <ol id="rail-list"></ol>
+  </aside>
+
+  <div class="steps">
+
+    <section class="step reveal" id="s1" data-title="O que você precisa">
+      <div class="step-head"><div><p class="eyebrow">PASSO 01</p><h2>O que você <span>precisa.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>Separe estas quatro coisas antes de começar. Marque cada uma conforme for resolvendo.</p>
+      <div class="card"><ul class="check">
+        <li><span><b>Blender 5.3 ou mais novo.</b> O DA Rig exige a versão 5.3 no mínimo.</span></li>
+        <li><span><b>Claude com o conector do Blender (MCP) ligado.</b> É ele quem aperta os botões no Blender por você a partir dos prompts desta página.</span></li>
+        <li><span><b>Conta no Higgsfield</b> com o modelo <b>HappyWan</b> disponível.</span></li>
+        <li><span><b>Uma pasta</b> (no PC ou no Drive) para guardar o addon, os vídeos e as imagens de referência.</span></li>
+      </ul></div>
+    </section>
+
+    <section class="step reveal" id="s2" data-title="Instalar o Blender 5.3">
+      <div class="step-head"><div><p class="eyebrow">PASSO 02</p><h2>Instale o <span>Blender 5.3.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>Dois caminhos. O <b>instalador normal</b> é o mais comum. A versão <b>portátil (.zip)</b> só precisa ser descompactada: não pede permissão de administrador e não exige reiniciar o computador.</p>
+      <div class="card"><h3>Peça ao Claude (opcional)</h3>
+        <div class="prompt"><div class="prompt-top"><span>Prompt · Claude</span><button class="copy">Copiar</button></div>
+<pre>Instale o Blender 5.3 em versão portátil (sem instalador), na minha pasta de usuário. Quando abrir, use as configurações salvas e os addons da versão anterior.</pre></div>
+        <p class="prompt-note">Para herdar preferências e addons, copie a pasta <span class="mono">Blender Foundation\Blender\5.2</span> do AppData para <span class="mono">...\5.3</span> antes de abrir.</p>
+      </div>
+    </section>
+
+    <section class="step reveal" id="s3" data-title="Instalar o DA Rig arrastando">
+      <div class="step-head"><div><p class="eyebrow">PASSO 03</p><h2>Instale o <span>DA Rig</span> arrastando.</h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>O DA Rig é um addon de rig com rosto no padrão ARKit e língua, feito para pré-visualização de animação. Você instala sem menu nenhum: <b>arraste o arquivo .zip para dentro da janela do Blender</b>.</p>
+
+      <div class="demo">
+        <div>
+          <a class="file-chip" id="chip" href="https://drive.usercontent.google.com/download?id=1lkYbHh55gvBoxNNuss5kz7kXc_LrTOCh&export=download&confirm=t" target="_blank" rel="noopener" draggable="true" aria-label="Arquivo do addon DA Rig 1.4.0">
+            <svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#141a12" stroke="#c1f76a" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="#c1f76a" stroke-width="2"/><text x="20" y="35" text-anchor="middle" font-size="10" font-weight="800" fill="#c1f76a" font-family="Inter,Arial">ZIP</text></svg>
+            <div><strong>da_rig-1.4.0.zip</strong><small>3 MB · clique para baixar · ou arraste</small></div>
+          </a>
+          <p style="font-size:13px;margin-top:12px">Teste a demonstração: arraste o arquivo até a janela ao lado.</p>
+        </div>
+        <div class="blender-win" id="bwin">
+          <div class="bw-bar"><span>File</span><span>Edit</span><span>Render</span><span>Window</span></div>
+          <div class="bw-body"><span id="bw-text">Solte o .zip aqui</span>
+            <div class="dlg" id="dlg"><b>Install Extension?</b><br><span style="color:#aaa;font-size:12px">DA Rig 1.4.0</span><div class="row"><span>Install</span><span>Cancel</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ok-badge" id="ok-badge">✓ Pronto! No Blender é exatamente assim.</div>
+
+      <div class="card"><h3>No Blender de verdade</h3>
+        <ol class="steps-num">
+          <li><span><b>Baixe</b> o arquivo <span class="mono">da_rig-1.4.0.zip</span> (clique no cartão acima ou em “Baixar” no fim da página). Não descompacte.</span></li>
+          <li><span><b>Abra o Blender 5.3</b> e deixe a janela visível ao lado da pasta onde o .zip está.</span></li>
+          <li><span><b>Arraste o .zip</b> para dentro da janela do Blender e solte.</span></li>
+          <li><span>Clique em <b>Install</b> no aviso que aparecer. Se ele pedir para ativar, aceite.</span></li>
+          <li><span>Confira: aperte <kbd>N</kbd> na viewport 3D. A aba <b>DA Rig</b> deve aparecer na barra lateral.</span></li>
+        </ol>
+      </div>
+      <div class="note"><b>Arrastou e nada aconteceu?</b> Use o caminho manual: <b>Edit → Preferences → Get Extensions</b>, menu <b>⌄</b> no canto superior direito, <b>Install from Disk…</b> e escolha o .zip.</div>
+      <div class="note warn"><b>Sobre o arquivo:</b> é o addon DA Rig 1.4.0 (licença GPL-3.0-or-later), a versão usada neste projeto.</div>
+    </section>
+
+    <section class="step reveal" id="s4" data-title="Animar o rosto">
+      <div class="step-head"><div><p class="eyebrow">PASSO 04</p><h2>Anime o <span>rosto.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>Com o addon ativo, <b>peça a animação ao Claude em linguagem normal</b>: ele mexe nos controles do DA Rig por você, e você ajusta pedindo. Comece simples, veja o resultado e vá pedindo ajustes. O rig já traz <b>olhos, dentes e língua</b>.</p>
+      <div class="prompt"><div class="prompt-top"><span>Prompt · animação base</span><button class="copy">Copiar</button></div>
+<pre>Ative o DA Rig e faça uma animação facial com expressões exageradas para teste. Não renderize, só faça a animação por enquanto. Configure a câmera no formato 9:16, centralizando só a cabeça. Inclua expressões de língua para fora. O modelo deve ter língua, dentes e olhos.</pre></div>
+      <div class="prompt"><div class="prompt-top"><span>Prompt · versão cômica</span><button class="copy">Copiar</button></div>
+<pre>Faça a animação rotacionando a cabeça também, com expressões mais exageradas e cômicas. A interpolação entre as expressões deve usar curvas de animação ease in e ease out. A língua deve sair para fora subindo e descendo rápido, bem cômica. Depois salve o arquivo.</pre></div>
+      <div class="note"><b>Dica:</b> peça sempre “não renderize”. Assim você só mexe na animação, que é rápida, e deixa a gravação para o fim.</div>
+    </section>
+
+    <section class="step reveal" id="s5" data-title="Visual e seta do mouse">
+      <div class="step-head"><div><p class="eyebrow">PASSO 05</p><h2>Visual de <span>viewport.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>O vídeo final tem o visual de “modelo no Blender”: cabeça cinza, malha fina (wireframe), fundo escuro, os círculos dos controles do rosto e uma <b>seta de mouse</b> que parece estar arrastando cada controle.</p>
+      <div class="prompt"><div class="prompt-top"><span>Prompt · visual e seta</span><button class="copy">Copiar</button></div>
+<pre>Quero que apareça um mouse mexendo nos controladores, e a imagem igual ao vídeo de referência, em viewport. Ainda não renderize, foque na animação. Deixe mais parecido com o vídeo, inclusive os materiais (tudo cinza, tipo argila) e o wireframe.</pre></div>
+      <div class="card"><h3>Ajustes que fizemos no caminho</h3>
+        <p>Cole um por vez, conforme o problema aparecer:</p>
+        <div class="prompt"><div class="prompt-top"><span>Prompt · seta só nas expressões</span><button class="copy">Copiar</button></div>
+<pre>A seta deve mexer apenas nos controles das expressões, não no controle da cabeça.</pre></div>
+        <div class="prompt"><div class="prompt-top"><span>Prompt · língua atravessando o rosto</span><button class="copy">Copiar</button></div>
+<pre>No final, a língua está passando por dentro do rosto. Faça a língua recolher por completo antes de a boca fechar.</pre></div>
+        <div class="prompt"><div class="prompt-top"><span>Prompt · seta seguindo certinho</span><button class="copy">Copiar</button></div>
+<pre>A seta não está seguindo os movimentos certinho. Deixe a ponta da seta presa exatamente no controle enquanto ele se mexe, e faça a seta pular entre os controles que mais se movem.</pre></div>
+      </div>
+    </section>
+
+    <section class="step reveal" id="s6" data-title="Gravar a viewport em 1080×1080">
+      <div class="step-head"><div><p class="eyebrow">PASSO 06</p><h2>Grave em <span>1080×1080.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>“Renderizar a viewport” significa capturar exatamente o que você vê na tela 3D, sem o render demorado. Neste projeto, <b>800 quadros a 24 fps</b> saíram em poucos minutos.</p>
+      <div class="prompt"><div class="prompt-top"><span>Prompt · resolução e gravação</span><button class="copy">Copiar</button></div>
+<pre>Deixe a resolução em 1080x1080 px e renderize a viewport, com os controladores e o wireframe visíveis.</pre></div>
+      <div class="note"><b>Se o Blender não salvar MP4 direto</b>, peça para gerar os quadros em PNG e montar o vídeo depois. Foi o que fizemos: 800 PNGs viraram um MP4 em cerca de 25 segundos.</div>
+    </section>
+
+    <section class="step reveal" id="s7" data-title="Imagens de referência">
+      <div class="step-head"><div><p class="eyebrow">PASSO 07</p><h2>Prepare as <span>referências.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>A IA precisa saber <b>quem</b> deve aparecer. Reunimos <b>6 imagens da mesma cabeça</b>, com o fundo removido e expressões variadas (sorrindo, brava, surpresa, língua para fora). Quanto mais ângulos e expressões, mais fiel fica o rosto no vídeo.</p>
+      <div class="gallery" id="gallery">
+        <figure><img src="media/ref_criar_referencia.webp" alt="Cabeça sorrindo, fundo removido" loading="lazy"><figcaption>1 · Sorriso</figcaption></figure>
+        <figure><img src="media/expressao.webp" alt="Cabeça brava, fundo removido" loading="lazy"><figcaption>2 · Raiva</figcaption></figure>
+        <figure><img src="media/head_a.webp" alt="Cabeça surpresa gritando, fundo removido" loading="lazy"><figcaption>3 · Susto</figcaption></figure>
+        <figure><img src="media/000.webp" alt="Cabeça inclinada com a língua para fora, fundo removido" loading="lazy"><figcaption>4 · Língua para fora</figcaption></figure>
+        <figure><img src="media/head_b.webp" alt="Cabeça em outra expressão, fundo removido" loading="lazy"><figcaption>5 · Expressão extra</figcaption></figure>
+        <figure><img src="media/head_c.webp" alt="Cabeça em outra expressão, fundo removido" loading="lazy"><figcaption>6 · Expressão extra</figcaption></figure>
+      </div>
+      <div class="note warn"><b>Use só fotos suas ou com autorização.</b> A IA reproduz o rosto das imagens que você enviar.</div>
+      <div class="prompt"><div class="prompt-top"><span>Prompt · imagem de referência <i class="tag">SUGESTÃO</i></span><button class="copy">Copiar</button></div>
+<pre>Cabeça e pescoço da pessoa da foto, centralizada, recortada, com o fundo totalmente removido. Expressão: [descreva a expressão, por exemplo "boca bem aberta, olhos arregalados"]. Mesma iluminação de estúdio, pele com textura natural, sem acessórios novos. Resolução 2K.</pre>
+        <p class="prompt-note">Troque o trecho entre colchetes. Gere uma imagem por expressão.</p></div>
+    </section>
+
+    <section class="step reveal" id="s8" data-title="Gerar o vídeo no Higgsfield">
+      <div class="step-head"><div><p class="eyebrow">PASSO 08</p><h2>Gere no <span>Higgsfield.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>Aqui a mágica acontece: o movimento vem do vídeo do Blender e o rosto vem das suas imagens.</p>
+      <div class="card"><ol class="steps-num">
+        <li><span>Abra o <b>Higgsfield</b> e escolha o modelo de vídeo <b>HappyWan</b>.</span></li>
+        <li><span>Envie o <b>vídeo do Blender</b> (passo 06) como referência de movimento.</span></li>
+        <li><span>Envie as <b>imagens de referência</b> (passo 07) como referência do rosto.</span></li>
+        <li><span>Cole o <b>prompt</b> abaixo e gere. Neste projeto, o resultado saiu em <b>1440×1440, 24 fps, 33 s</b>, igual à duração do vídeo do Blender.</span></li>
+      </ol></div>
+      <div class="note warn">Os nomes exatos dos botões mudam com o tempo. Se algo não bater, procure pelas opções de “referência de vídeo” e “referência de imagem” do HappyWan.</div>
+      <div class="prompt"><div class="prompt-top"><span>Prompt · HappyWan <i class="tag">SUGESTÃO</i></span><button class="copy">Copiar</button></div>
+<pre>Photorealistic video of the person in the reference images, head and neck only, centered in a square 1:1 frame, on a flat chroma-key green background.
+Follow the reference video exactly: same head rotations, same facial expressions, same timing, same tongue movements, same pace.
+Keep the person's identity in every frame: face shape, skin texture, hair, facial hair, piercings and ear gauges from the reference photos.
+Realistic teeth, tongue and eyes. Soft, even studio lighting.
+Keep the small mouse cursor from the reference video moving over the face.
+No camera movement, no cuts, no zoom, no text.</pre>
+        <p class="prompt-note">Em inglês costuma funcionar melhor nos modelos de vídeo. Se não quiser a seta no resultado, apague a penúltima linha.</p></div>
+    </section>
+
+    <section class="step reveal" id="s9" data-title="Resolver problemas">
+      <div class="step-head"><div><p class="eyebrow">PASSO 09</p><h2>Se algo <span>der errado.</span></h2></div><button class="done-btn" aria-pressed="false">Concluído</button></div>
+      <p>Os problemas abaixo apareceram de verdade neste projeto. Veja como resolver.</p>
+      <details><summary>Os olhos saem do lugar quando a cabeça gira</summary><p>A íris estava “pintada” na posição do espaço, não presa à malha do olho. Peça ao Claude: <i>“A íris deve acompanhar o globo ocular quando a cabeça gira. Prenda-a à malha do olho.”</i></p></details>
+      <details><summary>A língua atravessa o rosto ou aponta para o nariz</summary><p>Peça para recolher a língua <b>antes</b> de a boca fechar e reduzir a amplitude do movimento de subida. A língua fica mais natural saindo reta.</p></details>
+      <details><summary>A cabeça sai do quadro quando gira muito</summary><p>Afaste um pouco a câmera ou reduza o ângulo de giro. Aqui a câmera ficou a cerca de 0,95 m da cabeça, com lente de 85 mm.</p></details>
+      <details><summary>O Blender recusa salvar MP4</summary><p>No Blender 5, o formato de vídeo só aparece quando o tipo de mídia está em <b>Vídeo</b>. Se preferir, grave PNGs e monte o MP4 depois.</p></details>
+      <details><summary>O vídeo da IA ficou diferente do movimento do Blender</summary><ul><li>Deixe o fundo uniforme e a cabeça centralizada no vídeo do Blender.</li><li>Use mais imagens de referência, com expressões próximas às do vídeo.</li><li>Gere de novo: cada geração sai um pouco diferente.</li></ul></details>
+      <details><summary>O vídeo ficou escuro depois de comprimir</summary><p>Ao reconverter vídeos pelo Blender, use a transformação de cor <b>Standard</b> em vez da padrão, senão as cores escurecem.</p></details>
+    </section>
+  </div>
+</div>
+
+<section class="guide" id="prompts" style="margin-top:0;display:block;max-width:1300px">
+  <div class="reveal">
+    <p class="eyebrow">TODOS OS PROMPTS</p>
+    <h2 style="font-size:clamp(32px,4.5vw,60px);letter-spacing:-.05em;line-height:1;margin:0 0 14px">Copie tudo de uma vez.</h2>
+    <p style="color:var(--muted);max-width:640px">Todos os prompts da página em um só lugar, na ordem em que usamos.</p>
+    <button class="btn" id="copy-all" style="margin:10px 0 40px">Copiar todos os prompts</button>
+  </div>
+</section>
+
+<section class="guide" id="baixar" style="display:block;max-width:1300px;margin-top:0">
+  <div class="reveal">
+    <p class="eyebrow">DOWNLOADS</p>
+    <h2 style="font-size:clamp(32px,4.5vw,60px);letter-spacing:-.05em;line-height:1;margin:0 0 20px">Leve tudo com você.</h2>
+    <div class="downloads">
+      <a class="dl" href="https://drive.usercontent.google.com/download?id=1lkYbHh55gvBoxNNuss5kz7kXc_LrTOCh&export=download&confirm=t" target="_blank" rel="noopener"><strong>Addon DA Rig 1.4.0</strong><span>Arquivo .zip para arrastar no Blender 5.3. Licença GPL-3.0.</span><em>Baixar .zip ↓</em></a>
+      <a class="dl" href="media/blender_viewport_1080.mp4"><strong>Vídeo do Blender</strong><span>Viewport em 1080×1080, 24 fps, 800 quadros (cerca de 11 MB).</span><em>Abrir MP4 ↗</em></a>
+      <a class="dl" href="media/resultado_higgsfield_720.mp4"><strong>Resultado com IA</strong><span>Versão comprimida em 720×720 (cerca de 7 MB) do vídeo final.</span><em>Abrir MP4 ↗</em></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Feito com Blender 5.3, DA Rig, Claude e Higgsfield (HappyWan).</span>
+  <span>por @jhow.dsgn · 3D + IA na prática</span>
+</footer>
+
+<dialog id="zoom"><img alt="" id="zoom-img"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
